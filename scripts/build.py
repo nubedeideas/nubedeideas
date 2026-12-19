@@ -60,7 +60,7 @@ NUBY_ICON = b64(WEB / 'nuby-icon.svg', 'image/svg+xml')
 MASCOT = b64(WEB / 'nuby-mascota.webp', 'image/webp')
 AVATARS = [b64(WEB / f'avatars/a{i}.jpg', 'image/jpeg') for i in range(9)]
 SPARK = 'M12 0c.9 6.4 5.6 11.1 12 12-6.4.9-11.1 5.6-12 12-.9-6.4-5.6-11.1-12-12C6.4 11.1 11.1 6.4 12 0z'
-LAYERS = '<path d="M12 2 2 7l10 5 10-5-10-5z" fill="currentColor"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+COBRY_MARK = ('<rect width="64" height="64" rx="16" fill="#3b5bfd"/><path d="M 41.9 41.9 A 14 14 0 1 1 41.9 22.1" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/><circle cx="46" cy="32" r="4.2" fill="#9ebeff"/>')
 REDUCE = '@media (prefers-reduced-motion:reduce){*{animation:none!important}}'
 
 def pill(t, x, y, label, bg, fg, w):
@@ -205,7 +205,7 @@ def nuby():
     icon = (f'<rect x="70" y="134" width="108" height="108" rx="28" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/>'
             f'<image href="{NUBY_ICON}" x="72" y="136" width="104" height="104"/>')
     head = head_block(t, '02 · CONTENIDO CON IA', '#ece6ff', icon, 'NUBY', '#ffffff',
-                      wrap('Se ocupa de tus redes. Pega el enlace de tu web y en minutos analiza a quién vendes y crea el contenido por ti: posts, carruseles y reels hechos con IA, con tu marca y tus datos reales, programados en Instagram, TikTok y YouTube Shorts.'),
+                      wrap('Se ocupa de tus redes: pegas el enlace de tu web, analiza a quién vendes y crea el contenido por ti. Post, carruseles y reels hechos con IA, con tu marca y tus datos reales, programados en Instagram, TikTok y YouTube Shorts.'),
                       '#ffffff', 'nuby.cc →', '#1c1210', '#ffffff', 210)
     v = [f'<image class="mascot" href="{MASCOT}" x="1196" y="150" width="430" height="392"/>']
     rows = [('#ffe1e1', '#ff5a5f', '10', 'ig', '18:00', True), ('#ece6ff', '#7c5cff', '10', 'tt', '19:30', True),
@@ -240,22 +240,36 @@ def nuby():
 
 def cobry():
     t = T()
-    icon = (f'<rect x="72" y="136" width="104" height="104" rx="26" fill="#fff"/>'
-            f'<g transform="translate(94 158) scale(2.5)" color="#3b5bfd">{LAYERS}</g>')
+    icon = ('<rect x="70" y="134" width="108" height="108" rx="28" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/>'
+            f'<g transform="translate(72 136) scale(1.625)">{COBRY_MARK}</g>')
     head = head_block(t, '03 · PAGOS', '#dbe4ff', icon, 'COBRY', '#ffffff',
-                      wrap('Lleva tu negocio de forma sencilla, sin pelearte con aplicaciones complicadas. Crea facturas que se cobran solas mediante enlaces de pago por WhatsApp y mantén tu dinero siempre a la vista.'), '#eef2ff', 'cobry.app →', '#ffffff', '#1e277e', 240)
-    X, Y = 920, 130
-    code = [('POST', ' /v1/payments'), ('', '{ "amount": 4900,'), ('', '  "currency": "EUR" }'), ('→ 201 payment.completed', '')]
-    v = [f'<rect x="{X}" y="{Y}" width="640" height="360" rx="32" fill="#101216"/>',
-         f'<circle cx="{X+40}" cy="{Y+40}" r="8" fill="#ff5f57"/><circle cx="{X+68}" cy="{Y+40}" r="8" fill="#febc2e"/><circle cx="{X+96}" cy="{Y+40}" r="8" fill="#28c840"/>']
-    for i, (g, rest) in enumerate(code):
-        y = Y + 120 + i * 56
-        cls = ' class="resp"' if i == 3 else ''
-        v.append(f'<g{cls}>' + t(X + 40, y, g + rest if not g else g, 'mo', 400, 28, '#86efac' if g else '#c7d9ff')[:-7]
-                 + (f'<tspan fill="#c7d9ff">{use("JetBrains Mono", 400, rest)}</tspan>' if g and rest else '') + '</text></g>')
-    v.append(f'<rect class="caret" x="{X+40}" y="{Y+310}" width="16" height="30" fill="#86efac"/>')
-    css = ('.resp{animation:resp 4s steps(1) infinite}@keyframes resp{0%{opacity:0}35%,100%{opacity:1}}'
-           '.caret{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}' + REDUCE)
+                      wrap('Lleva tu negocio de forma sencilla, sin pelearte con aplicaciones complicadas. Crea facturas que se cobran solas mediante enlaces de pago por WhatsApp y mantén tu dinero siempre a la vista.'),
+                      '#eef2ff', 'cobry.app →', '#ffffff', '#1e277e', 240)
+    sh = 'filter="url(#bs)"'
+    tm = lambda x, y, txt: t(x, y, txt, 'dm', 400, 10, '#667781', anchor='end')
+    v = ['<defs><filter id="bs" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1" stdDeviation=".5" flood-opacity=".1"/></filter>'
+         '<filter id="cs" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0a0e28" flood-opacity=".45"/></filter></defs>',
+         '<g transform="translate(1072 56) scale(1.55)">',
+         '<rect width="312" height="328" rx="18" fill="#efeae2" filter="url(#cs)"/>',
+         '<rect x="136" y="12" width="40" height="20" rx="7" fill="#fff"/>' + t(156, 26, 'Hoy', 'dm', 700, 10.5, '#54656f', anchor='middle'),
+         f'<g class="m m1"><rect x="10" y="40" width="262" height="56" rx="12" fill="#fff" {sh}/>'
+         + t(19, 58, 'Hola Alba, te paso el enlace para', 'dm', 400, 13, '#111b21') + t(19, 75, 'pagar la factura.', 'dm', 400, 13, '#111b21')
+         + tm(264, 89, '10:41') + '</g>',
+         f'<g class="m m2"><rect x="10" y="104" width="268" height="164" rx="12" fill="#fff" {sh}/>'
+         '<rect x="14" y="108" width="260" height="84" rx="9" fill="#3b5bfd"/>'
+         '<rect x="26" y="119" width="22" height="22" rx="7" fill="#fff"/>' + t(37, 134, 'EM', 'dm', 700, 10, '#3b5bfd', anchor='middle')
+         + t(55, 134, 'Estudio Marea', 'dm', 700, 11.5, '#ffffff') + t(26, 158, 'Factura FAC-2026-0042', 'dm', 500, 10.5, '#dbe3ff')
+         + t(26, 182, '1.210,00 €', 'dm', 700, 22, '#ffffff', ls=-0.6)
+         + t(20, 210, 'Paga de forma segura con tarjeta, Apple', 'dm', 400, 11.5, '#667781') + t(20, 225, 'Pay o Google Pay.', 'dm', 400, 11.5, '#667781')
+         + t(20, 241, 'link.cobry.app', 'dm', 400, 10.5, '#8696a0') + tm(270, 261, '10:41') + '</g>',
+         f'<g class="m m3"><rect x="178" y="276" width="124" height="42" rx="12" fill="#d9fdd3" {sh}/>'
+         + t(188, 294, 'Pagado, gracias.', 'dm', 400, 13, '#111b21') + tm(276, 311, '10:44')
+         + '<g transform="translate(279 302)" fill="none" stroke="#53bdeb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.5l3 3L10 1.5"/><path d="M6.5 8.5L14 1.5"/></g></g>',
+         '</g>']
+    css = ('.m{animation:9s ease-out infinite}.m1{animation-name:m1}.m2{animation-name:m2}.m3{animation-name:m3}'
+           '@keyframes m1{0%{opacity:0;transform:translateY(8px)}5%,94%{opacity:1;transform:none}100%{opacity:0}}'
+           '@keyframes m2{0%,12%{opacity:0;transform:translateY(8px)}18%,94%{opacity:1;transform:none}100%{opacity:0}}'
+           '@keyframes m3{0%,40%{opacity:0;transform:translateY(8px)}46%,94%{opacity:1;transform:none}100%{opacity:0}}' + REDUCE)
     body, c = card('c', [(0, '#3b5bfd'), (.45, '#2b47e5'), (1, '#1e277e')], head, ''.join(v), css, '')
     return svg(1660, 620, 'Cobry: lleva tu negocio de forma sencilla, con facturas que se cobran solas mediante enlaces de pago por WhatsApp.', body, c, t)
 
