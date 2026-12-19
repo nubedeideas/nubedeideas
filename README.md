@@ -7,13 +7,13 @@ Hola, soy Oscar, ingeniero de software en Madrid. En **[Nubedeideas](https://nub
 ### Productos
 
 <p align="center">
-  <a href="https://giras.pro"><img src="assets/giras.svg" width="100%" alt="Giras: logística de giras musicales. Cada cambio de horario se envía por WhatsApp a todo el equipo con el Day Sheet actualizado."></a>
+  <a href="https://giras.pro"><img src="assets/giras.svg" width="100%" alt="Giras: tu asistente de logística de giras. Une hojas de cálculo, PDF, capturas y calendarios en un itinerario y envía a cada persona su Day Sheet por WhatsApp."></a>
 </p>
 <p align="center">
-  <a href="https://nuby.cc"><img src="assets/nuby.svg" width="100%" alt="Nuby: crea carruseles y reels con IA y un calendario de publicaciones en Instagram, TikTok y YouTube Shorts."></a>
+  <a href="https://nuby.cc"><img src="assets/nuby.svg" width="100%" alt="Nuby: se ocupa de tus redes. Crea posts, carruseles y reels con IA, con tu marca, programados en Instagram, TikTok y YouTube Shorts."></a>
 </p>
 <p align="center">
-  <a href="https://cobry.app"><img src="assets/cobry.svg" width="100%" alt="Cobry: pasarela de pagos para negocios. Una sola API para cobrar, devolver y retirar."></a>
+  <a href="https://cobry.app"><img src="assets/cobry.svg" width="100%" alt="Cobry: lleva tu negocio de forma sencilla, con facturas que se cobran solas mediante enlaces de pago por WhatsApp."></a>
 </p>
 
 ### Estudio

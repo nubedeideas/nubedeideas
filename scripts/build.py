@@ -1,5 +1,6 @@
 """Genera los SVG del README de perfil de GitHub con el estilo de nubedeideas.com."""
-import base64, math, re, urllib.parse, urllib.request
+import base64, math, re, textwrap, urllib.parse, urllib.request
+wrap = lambda txt, w=50: textwrap.wrap(txt, w)
 from pathlib import Path
 
 WEB = Path('/Users/nubedeideas/projects/nubeweb/assets/img')
@@ -135,15 +136,14 @@ def card(grad_id, stops, head, visual, css, title):
 def head_block(t, label, label_fill, icon, name, fg, body, body_fill, btn, btn_bg, btn_fg, btn_w):
     return (t(72, 96, label, 'mo', 400, 22, label_fill, ls=2) + icon
             + t(200, 216, name, 'dm', 700, 88, fg, ls=-2)
-            + lines(t, 72, 316, body, 33, body_fill, 50)
+            + lines(t, 72, 300, body, 30, body_fill, 42)
             + pill(t, 72, 500, btn, btn_bg, btn_fg, btn_w))
 
 def giras():
     t = T()
     icon = f'<rect x="72" y="136" width="104" height="104" rx="26" fill="#0c0c0f"/><image href="{GIRAS_ICON}" x="92" y="156" width="64" height="64"/>'
     head = head_block(t, '01 · MÚSICA EN DIRECTO', '#3d4a00', icon, 'GIRAS', '#0c0c0f',
-                      ['Logística de giras musicales. Cada cambio de', 'horario en el itinerario se envía automáticamente',
-                       'a todo el equipo por WhatsApp junto con el', 'Day Sheet actualizado.'],
+                      wrap('Es tu asistente que gestiona todas las hojas de cálculo, PDF, capturas o calendarios de tu logística, los une en un solo itinerario y envía a cada persona su Day Sheet por WhatsApp. ¿Cambia un horario? Giras lo notifica.'),
                       '#22290a', 'giras.pro →', '#0c0c0f', '#d4f25a', 236)
     S, X0, Y0 = 516, 1072, 52
     cx, cy = X0 + S / 2, Y0 + S / 2
@@ -198,15 +198,14 @@ def giras():
                '.ln{opacity:0}.ring,.tick{opacity:0}' + REDUCE +
                '@media (prefers-reduced-motion:reduce){.ln{opacity:.45;stroke:#daff00;stroke-dashoffset:0!important}.ring,.tick{opacity:1}.shade{opacity:0}.cnt{opacity:0}.c9{opacity:1}}')
     body, c = card('g', [(0, '#e3fb7f'), (.45, '#d4f25a'), (1, '#9cc21f')], head, ''.join(v), ''.join(css), '')
-    return svg(1660, 620, 'Giras: logística de giras musicales. Cada cambio de horario se envía por WhatsApp a todo el equipo con el Day Sheet actualizado.', body, c, t)
+    return svg(1660, 620, 'Giras: tu asistente de logística de giras. Une hojas de cálculo, PDF, capturas y calendarios en un itinerario y envía a cada persona su Day Sheet por WhatsApp.', body, c, t)
 
 def nuby():
     t = T()
     icon = (f'<rect x="70" y="134" width="108" height="108" rx="28" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/>'
             f'<image href="{NUBY_ICON}" x="72" y="136" width="104" height="104"/>')
     head = head_block(t, '02 · CONTENIDO CON IA', '#ece6ff', icon, 'NUBY', '#ffffff',
-                      ['Pegas el enlace de tu negocio y Nuby crea', 'carruseles y reels con IA y te crea un',
-                       'calendario con las publicaciones en', 'Instagram, TikTok y YouTube Shorts.'],
+                      wrap('Se ocupa de tus redes. Pega el enlace de tu web y en minutos analiza a quién vendes y crea el contenido por ti: posts, carruseles y reels hechos con IA, con tu marca y tus datos reales, programados en Instagram, TikTok y YouTube Shorts.'),
                       '#ffffff', 'nuby.cc →', '#1c1210', '#ffffff', 210)
     v = [f'<image class="mascot" href="{MASCOT}" x="1196" y="150" width="430" height="392"/>']
     rows = [('#ffe1e1', '#ff5a5f', '10', 'ig', '18:00', True), ('#ece6ff', '#7c5cff', '10', 'tt', '19:30', True),
@@ -237,15 +236,14 @@ def nuby():
            '.row{animation:in 6s ease-out infinite}.rw1{animation-delay:.25s}.rw2{animation-delay:.5s}'
            '@keyframes in{0%{opacity:0;transform:translateX(-24px)}8%,92%{opacity:1;transform:none}100%{opacity:0}}' + REDUCE)
     body, c = card('n', [(0, '#7c5cff'), (.5, '#b25bd0'), (1, '#ff5a5f')], head, ''.join(v), css, '')
-    return svg(1660, 620, 'Nuby: crea carruseles y reels con IA y un calendario de publicaciones en Instagram, TikTok y YouTube Shorts.', body, c, t)
+    return svg(1660, 620, 'Nuby: se ocupa de tus redes. Crea posts, carruseles y reels con IA, con tu marca, programados en Instagram, TikTok y YouTube Shorts.', body, c, t)
 
 def cobry():
     t = T()
     icon = (f'<rect x="72" y="136" width="104" height="104" rx="26" fill="#fff"/>'
             f'<g transform="translate(94 158) scale(2.5)" color="#3b5bfd">{LAYERS}</g>')
     head = head_block(t, '03 · PAGOS', '#dbe4ff', icon, 'COBRY', '#ffffff',
-                      ['Pasarela de pagos para negocios: una sola', 'API para cobrar, devolver y retirar, con',
-                       'comisiones a medida y webhooks.'], '#eef2ff', 'cobry.app →', '#ffffff', '#1e277e', 240)
+                      wrap('Lleva tu negocio de forma sencilla, sin pelearte con aplicaciones complicadas. Crea facturas que se cobran solas mediante enlaces de pago por WhatsApp y mantén tu dinero siempre a la vista.'), '#eef2ff', 'cobry.app →', '#ffffff', '#1e277e', 240)
     X, Y = 920, 130
     code = [('POST', ' /v1/payments'), ('', '{ "amount": 4900,'), ('', '  "currency": "EUR" }'), ('→ 201 payment.completed', '')]
     v = [f'<rect x="{X}" y="{Y}" width="640" height="360" rx="32" fill="#101216"/>',
@@ -259,7 +257,7 @@ def cobry():
     css = ('.resp{animation:resp 4s steps(1) infinite}@keyframes resp{0%{opacity:0}35%,100%{opacity:1}}'
            '.caret{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}' + REDUCE)
     body, c = card('c', [(0, '#3b5bfd'), (.45, '#2b47e5'), (1, '#1e277e')], head, ''.join(v), css, '')
-    return svg(1660, 620, 'Cobry: pasarela de pagos para negocios con una sola API para cobrar, devolver y retirar.', body, c, t)
+    return svg(1660, 620, 'Cobry: lleva tu negocio de forma sencilla, con facturas que se cobran solas mediante enlaces de pago por WhatsApp.', body, c, t)
 
 # ======================= ESTUDIO + STACK =======================
 def studio():
