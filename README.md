@@ -23,7 +23,7 @@ Hola, soy Oscar, ingeniero de software en Madrid. En **[Nubedeideas](https://nub
 </p>
 
 <p align="center">
-  <a href="mailto:hola@nubedeideas.com"><img src="assets/contact.svg" width="100%" alt="¿Hablamos? Escríbenos a hola@nubedeideas.com"></a>
+  <a href="mailto:hola@nubedeideas.com?subject=Proyecto%20para%20mi%20empresa"><img src="assets/contact.svg" width="100%" alt="¿Necesitas una herramienta a medida? Creamos flujos con IA que trabajan por ti: automatización, IA y agentes. Escríbenos a hola@nubedeideas.com"></a>
 </p>
 
 <p align="center">

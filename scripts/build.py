@@ -299,17 +299,27 @@ def studio():
 # ======================= CONTACTO =======================
 def contact():
     t = T()
-    b = ['<defs><clipPath id="cc"><rect width="1660" height="380" rx="48"/></clipPath></defs><g clip-path="url(#cc)">',
-         '<rect width="1660" height="380" fill="#fff"/>',
-         '<path transform="translate(1250 -70) scale(2.6)" d="M50 120h100a32 32 0 0 0 4-63.7A46 46 0 0 0 64 46a30 30 0 0 0-14 74z" fill="none" stroke="#dbeafe" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>',
-         t(72, 96, 'CONTACTO', 'mo', 400, 22, '#55555c', ls=2),
-         t(72, 196, '¿Hablamos?', 'un', 700, 80, '#0b0b0c', ls=-2),
-         t(72, 262, 'Prueba nuestros productos o cuéntanos tu proyecto.', 'dm', 400, 32, '#3a3a40'),
-         '<rect x="1040" y="236" width="548" height="96" rx="28" fill="#1d6ff2"/>',
-         '<g transform="translate(1092 266)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="2" width="36" height="28" rx="4"/><path d="m0 6 18 12 18-12"/></g>',
-         t(1150, 297, 'hola@nubedeideas.com', 'dm', 700, 32, '#ffffff'),
-         '</g>']
-    return svg(1660, 380, '¿Hablamos? Escríbenos a hola@nubedeideas.com', ''.join(b), '', t)
+    H = 440
+    t.fonts.add(('Unbounded', 500))
+    b = [f'<defs><clipPath id="cc"><rect width="1660" height="{H}" rx="48"/></clipPath></defs><g clip-path="url(#cc)">',
+         f'<rect width="1660" height="{H}" fill="#fff"/>',
+         '<path transform="translate(1330 -80) scale(2.4)" d="M50 120h100a32 32 0 0 0 4-63.7A46 46 0 0 0 64 46a30 30 0 0 0-14 74z" fill="none" stroke="#dbeafe" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>',
+         t(72, 96, 'PARA EMPRESAS', 'mo', 400, 22, '#55555c', ls=2),
+         t(72, 186, '¿NECESITAS UNA ', 'dm', 700, 54, '#0b0b0c', ls=-1.5)[:-7]
+         + f'<tspan font-family="\'Unbounded\',\'DM Sans\',Arial,sans-serif" font-weight="500" letter-spacing="-1">{use("Unbounded", 500, "herramienta")}</tspan>'
+         + f'<tspan>{use("DM Sans", 700, " A MEDIDA?")}</tspan></text>',
+         lines(t, 72, 250, wrap('Si quieres optimizar los procesos de tu empresa, la desarrollamos y creamos flujos con IA que trabajan por ti.', 58), 30, '#3a3a40', 42)]
+    x = 72
+    for name in ['Automatización', 'IA', 'Agentes']:
+        w = int(len(name) * 15.5 + 56)
+        b.append(f'<rect x="{x}" y="320" width="{w}" height="64" rx="32" fill="none" stroke="#e2e2e6" stroke-width="2"/>'
+                 + t(x + w / 2, 362, name, 'dm', 500, 26, '#0b0b0c', anchor='middle'))
+        x += w + 14
+    b += ['<rect x="1040" y="288" width="548" height="96" rx="28" fill="#1d6ff2"/>',
+          '<g transform="translate(1092 318)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="2" width="36" height="28" rx="4"/><path d="m0 6 18 12 18-12"/></g>',
+          t(1150, 349, 'hola@nubedeideas.com', 'dm', 700, 32, '#ffffff'),
+          '</g>']
+    return svg(1660, H, '¿Necesitas una herramienta a medida? Creamos flujos con IA que trabajan por ti: automatización, IA y agentes. Escríbenos a hola@nubedeideas.com', ''.join(b), '', t)
 
 # Dos pasadas: la primera registra los caracteres, la segunda incrusta las fuentes recortadas.
 BUILDERS = {'header.svg': header, 'giras.svg': giras, 'nuby.svg': nuby, 'cobry.svg': cobry, 'studio.svg': studio, 'contact.svg': contact}
