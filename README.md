@@ -23,13 +23,14 @@ Hola, soy Oscar, ingeniero de software en Madrid. En **[Nubedeideas](https://nub
 </p>
 
 <p align="center">
-  <a href="mailto:hola@nubedeideas.com?subject=Proyecto%20para%20mi%20empresa"><img src="assets/contact.svg" width="100%" alt="¿Necesitas una herramienta a medida? Creamos flujos con IA que trabajan por ti: automatización, IA y agentes. Escríbenos a hola@nubedeideas.com"></a>
+  <img src="assets/contact.svg" width="100%" alt="¿Quieres conocer más acerca de nuestros proyectos? Escríbenos por WhatsApp, Telegram o email.">
 </p>
 
 <p align="center">
   <a href="https://nubedeideas.com">nubedeideas.com</a> ·
+  <a href="https://wa.me/nubedeideas">WhatsApp</a> ·
+  <a href="https://t.me/nubedeideas">Telegram</a> ·
   <a href="mailto:hola@nubedeideas.com">hola@nubedeideas.com</a> ·
   <a href="https://instagram.com/nubedeideas">Instagram</a> ·
-  <a href="https://x.com/nubedeideas">X</a> ·
-  <a href="https://t.me/nubedeideas">Telegram</a>
+  <a href="https://x.com/nubedeideas">X</a>
 </p>

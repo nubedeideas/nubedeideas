@@ -299,27 +299,26 @@ def studio():
 # ======================= CONTACTO =======================
 def contact():
     t = T()
-    H = 440
+    H = 380
     t.fonts.add(('Unbounded', 500))
     b = [f'<defs><clipPath id="cc"><rect width="1660" height="{H}" rx="48"/></clipPath></defs><g clip-path="url(#cc)">',
          f'<rect width="1660" height="{H}" fill="#fff"/>',
          '<path transform="translate(1330 -80) scale(2.4)" d="M50 120h100a32 32 0 0 0 4-63.7A46 46 0 0 0 64 46a30 30 0 0 0-14 74z" fill="none" stroke="#dbeafe" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>',
-         t(72, 96, 'PARA EMPRESAS', 'mo', 400, 22, '#55555c', ls=2),
-         t(72, 186, '¿NECESITAS UNA ', 'dm', 700, 54, '#0b0b0c', ls=-1.5)[:-7]
-         + f'<tspan font-family="\'Unbounded\',\'DM Sans\',Arial,sans-serif" font-weight="500" letter-spacing="-1">{use("Unbounded", 500, "herramienta")}</tspan>'
-         + f'<tspan>{use("DM Sans", 700, " A MEDIDA?")}</tspan></text>',
-         lines(t, 72, 250, wrap('Si quieres optimizar los procesos de tu empresa, la desarrollamos y creamos flujos con IA que trabajan por ti.', 58), 30, '#3a3a40', 42)]
-    x = 72
-    for name in ['Automatización', 'IA', 'Agentes']:
-        w = int(len(name) * 15.5 + 56)
-        b.append(f'<rect x="{x}" y="320" width="{w}" height="64" rx="32" fill="none" stroke="#e2e2e6" stroke-width="2"/>'
-                 + t(x + w / 2, 362, name, 'dm', 500, 26, '#0b0b0c', anchor='middle'))
-        x += w + 14
-    b += ['<rect x="1040" y="288" width="548" height="96" rx="28" fill="#1d6ff2"/>',
-          '<g transform="translate(1092 318)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="2" width="36" height="28" rx="4"/><path d="m0 6 18 12 18-12"/></g>',
-          t(1150, 349, 'hola@nubedeideas.com', 'dm', 700, 32, '#ffffff'),
-          '</g>']
-    return svg(1660, H, '¿Necesitas una herramienta a medida? Creamos flujos con IA que trabajan por ti: automatización, IA y agentes. Escríbenos a hola@nubedeideas.com', ''.join(b), '', t)
+         t(72, 96, 'CONTACTO', 'mo', 400, 22, '#55555c', ls=2),
+         t(72, 186, '¿QUIERES CONOCER MÁS ACERCA', 'dm', 700, 60, '#0b0b0c', ls=-1.5),
+         t(72, 256, 'DE NUESTROS ', 'dm', 700, 60, '#0b0b0c', ls=-1.5)[:-7]
+         + f'<tspan font-family="\'Unbounded\',\'DM Sans\',Arial,sans-serif" font-weight="500" letter-spacing="-1">{use("Unbounded", 500, "proyectos")}</tspan>'
+         + f'<tspan>{use("DM Sans", 700, "?")}</tspan></text>']
+    icons = [
+        '<path transform="translate(-20 -20) scale(1.667)" fill="#0b0b0c" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12c0-3.2-1.2-6.1-3.6-8.4z"/>',
+        '<g transform="translate(-20 -20) scale(1.667)" fill="none" stroke="#0b0b0c" stroke-width="2" stroke-linejoin="round"><path d="M21.5 3.5 2.7 10.8c-.9.4-.9 1.6.1 1.9l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.8 3.5c.6.4 1.4.1 1.6-.6l3.2-15.4c.2-.9-.7-1.6-1.6-1.2z"/><path d="m7.5 14.2 9.8-6.4-7.3 7.3"/></g>',
+        '<g transform="translate(-20 -20) scale(1.667)" fill="none" stroke="#0b0b0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g>']
+    for i, ic in enumerate(icons):
+        x = 1180 + i * 140
+        b.append(f'<rect x="{x}" y="196" width="116" height="116" rx="32" fill="#fff" stroke="#e2e2e6" stroke-width="2"/>'
+                 f'<g transform="translate({x + 58} 254)">{ic}</g>')
+    b.append('</g>')
+    return svg(1660, H, '¿Quieres conocer más acerca de nuestros proyectos? Escríbenos por WhatsApp, Telegram o email.', ''.join(b), '', t)
 
 # Dos pasadas: la primera registra los caracteres, la segunda incrusta las fuentes recortadas.
 BUILDERS = {'header.svg': header, 'giras.svg': giras, 'nuby.svg': nuby, 'cobry.svg': cobry, 'studio.svg': studio, 'contact.svg': contact}
